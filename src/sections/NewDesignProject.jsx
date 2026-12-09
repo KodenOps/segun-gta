@@ -57,13 +57,13 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 				setmodalIsOn={setmodalIsOn}
 			/>
 			{/* title tiles */}
-			<div className='mt-[60px] md:mt-[90px] text-white bg-[#13253A] py-[24px] flex md:justify-between justify-center gap-[20px] md:gap-0 md:px-[100px] px-[16px] items-center flex-wrap '>
+			<div className='mt-[60px] md:mt-[90px] text-white bg-[#14100a] py-[24px] flex md:justify-between justify-center gap-[20px] md:gap-0 md:px-[100px] px-[16px] items-center flex-wrap '>
 				<h2 className='text-lg md:text-3xl font-mono text-[var(--secondary)]'>
 					- {popupDetails[0].title} -
 				</h2>
 				<button
 					type='submit'
-					className='md:px-[32px] md:w-auto w-[100px] rounded-sm md:py-[16px] py-[5px] bg-red-500 text-white outline-none  '
+					className='md:px-[32px] md:w-auto w-[100px] rounded-sm md:py-[16px] py-[5px] bg-[var(--spice)] text-[#0a0805] font-bold outline-none  '
 					onClick={() => setmodalIsOn(!modalIsOn)}>
 					Close This
 				</button>
@@ -71,7 +71,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 			{/* InfoBox Container */}
 			<div className=' flex md:flex-row flex-col md:px-[32px] px-[10px] py-[24px] md:mx-[70px]  gap-[10px] h-auto'>
 				{/* the problem section */}
-				<div className='left md:w-[55%] w-[100%] bg-[#13253A] rounded-lg pb-[32px]'>
+				<div className='left md:w-[55%] w-[100%] bg-[#14100a] rounded-lg pb-[32px]'>
 					<div className='topBox p-r-[10px] text-white md:px-[32px] px-[10px] py-[12px]'>
 						<h3 className='title text-[24px] text-[var(--secondary)] font-mono md:text-left text-center'>
 							{popupDetails[0].problemTitle}
@@ -80,7 +80,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 					</div>
 					{/* End of top box */}
 					{popupDetails[0].gettingStartedTexts ? (
-						<div className='bottomBox p-[12px] bg-[#29394c] w-[92%] mx-[4%] gap-5 md:gap-0 flex md:flex-row flex-col items-top justify-between rounded-lg'>
+						<div className='bottomBox p-[12px] bg-[#1b150e] w-[92%] mx-[4%] gap-5 md:gap-0 flex md:flex-row flex-col items-top justify-between rounded-lg'>
 							{/* left */}
 							<div className='gettingStarted  text-white text-[14px] md:w-[50%] w-full'>
 								<h4 className='text-[var(--secondary)] '>
@@ -107,7 +107,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 				</div>
 				<div className='right md:w-[45%]   text-white h-[100%]'>
 					{/* solution box starts here */}
-					<div className='solution  px-[32px] py-[24px] bg-[#13253A] rounded-lg'>
+					<div className='solution  px-[32px] py-[24px] bg-[#14100a] rounded-lg'>
 						<h4 className='text-[var(--secondary)] text-center text-[24px] font-mono'>
 							{popupDetails[0].solutionTitle}
 						</h4>
@@ -129,7 +129,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 						</ul>
 					</div>
 					{/* colour pallete starts here */}
-					<div className='px-[32px] py-[24px] bg-[#13253A] rounded-lg mt-[10px]'>
+					<div className='px-[32px] py-[24px] bg-[#14100a] rounded-lg mt-[10px]'>
 						<h4 className='text-[var(--secondary)] text-center text-[24px] font-mono'>
 							{popupDetails[0].colorPalleteTitle}
 						</h4>
@@ -153,7 +153,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 						</div>
 					</div>
 					{/* Icon box starts here */}
-					<div className='px-[32px] py-[24px] bg-[#13253A] rounded-lg mt-[10px] h-full'>
+					<div className='px-[32px] py-[24px] bg-[#14100a] rounded-lg mt-[10px] h-full'>
 						<h4 className='text-[var(--secondary)] text-center text-[24px] font-mono'>
 							{popupDetails[0].toolsTitle}
 						</h4>
@@ -182,7 +182,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 			</div>
 			{/* RESEARCH ANALYSIS */}
 			{popupDetails[0].researchImgs ? (
-				<div className='research px-[32px] py-[24px] bg-[#13253A] rounded-lg md:mx-[100px] mx-[10px]'>
+				<div className='research px-[32px] py-[24px] bg-[#14100a] rounded-lg md:mx-[100px] mx-[10px]'>
 					<h4 className='text-[var(--secondary)]  text-[24px] font-mono md:text-left text-center md:mb-[0px] mb-[32px]'>
 						{popupDetails[0].ResearchAnalysisTitle}
 					</h4>
@@ -211,7 +211,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 			)}
 
 			{/* PROJECT SNAPSHOTS */}
-			<div className='research px-[32px] py-[24px] bg-[#13253A] rounded-lg md:mx-[100px] mx-[10px] md:mt-[20px] mt-[20px]'>
+			<div className='research px-[32px] py-[24px] bg-[#14100a] rounded-lg md:mx-[100px] mx-[10px] md:mt-[20px] mt-[20px]'>
 				<h4 className='text-[var(--secondary)]  text-[24px] font-mono md:text-left text-center'>
 					{popupDetails[0].snapshotTitle}
 				</h4>
@@ -244,7 +244,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 				</a>
 			</div>
 			{/* RATE PROJECT SECTION */}
-			<div className='Ratebox px-[32px] py-[24px] bg-[#13253A] rounded-lg md:mx-[100px] mx-[10px] mt-[24px] flex md:justify-between justify-center items-center flex-wrap'>
+			<div className='Ratebox px-[32px] py-[24px] bg-[#14100a] rounded-lg md:mx-[100px] mx-[10px] mt-[24px] flex md:justify-between justify-center items-center flex-wrap'>
 				<div className='left'>
 					<h4 className='text-[var(--secondary)]  text-[24px] font-mono md:text-left text-center'>
 						Rate The Damn Thang!
@@ -334,7 +334,7 @@ const NewDesignProject = ({ popupDetails, modalIsOn, setmodalIsOn }) => {
 			{/* <button className='px-[32px] md:w-[400px] w-full mx-[10px] md:mx-[100px] mt-[16px] rounded-sm py-[16px] bg-red-400 text-[var(--bg)] outline-none  ' onClick={() => setmodalIsOn(!modalIsOn)}>Close Project</button> */}
 			<button
 				type='submit'
-				className='md:px-[32px]  md:w-auto w-[92%] mx-[4%] rounded-sm md:py-[16px] mt-[16px]  py-[16px] bg-red-500 text-white outline-none   md:mx-[100px]'
+				className='md:px-[32px]  md:w-auto w-[92%] mx-[4%] rounded-sm md:py-[16px] mt-[16px]  py-[16px] bg-[var(--spice)] text-[#0a0805] font-bold outline-none   md:mx-[100px]'
 				onClick={() => setmodalIsOn(!modalIsOn)}>
 				Close This
 			</button>

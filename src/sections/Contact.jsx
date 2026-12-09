@@ -1,84 +1,103 @@
 import React from 'react';
 import Form from '../Components/Form';
-import Title from '../Components/Title';
-import { FaWhatsapp, FaLinkedinIn, FaMedium } from 'react-icons/fa';
-import { FiMail } from 'react-icons/fi';
-const Contact = () => {
-	return (
-		<section
-			className='cursor-default my-[80px]  px-[30px] md:px-[0] w-[100vw]'
-			id='contact'
-			data-aos='slide-up'>
-			<Title
-				small='CONTACTS'
-				large='How To Reach Me'
+import { SectionTitle, Reveal, Magnetic } from '../Components/Motion';
+import { profile } from '../Objects/cvData';
+import { FaWhatsapp, FaLinkedinIn, FaMedium, FaBehance } from 'react-icons/fa';
+import { FiMail, FiPhone } from 'react-icons/fi';
+
+const CHANNELS = [
+	{ label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: FiMail },
+	{ label: 'WhatsApp', value: profile.phone, href: profile.whatsapp, icon: FaWhatsapp },
+	{ label: 'LinkedIn', value: 'femi-fadiya-segun-pelumi', href: profile.linkedin, icon: FaLinkedinIn },
+	{ label: 'Medium', value: '@femifadiya.segun', href: profile.medium, icon: FaMedium },
+	{ label: 'Behance', value: 'segunfadiya', href: profile.behance, icon: FaBehance },
+];
+
+const Contact = () => (
+	<section
+		id='contact'
+		className='relative w-full overflow-hidden border-t border-[#1d160e] bg-[#080604] py-24 md:py-32'>
+		<div className='pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(ellipse_at_50%_120%,rgba(255,122,24,0.16),transparent_65%)]' />
+
+		<div className='relative mx-auto w-full max-w-[1100px] px-6 md:px-10'>
+			<SectionTitle
+				small='Signal'
+				large='Send a message'
+				note='All roads lead to me. Use a channel below, or leave a note in the form.'
 			/>
-			<p className='text-md md:text-lg text-center capitalize text-slate-300 mt-[12px]'>
-				All roads leads to me. Get in touch with me using any of the channels
-				below.{' '}
-			</p>
 
-			{/* the social box */}
-			<div className='md:w-[80%] w-full md:mx-[10%] mx-0 md:h-[100px] h-[80px] gap-[20px]  md:rounded-[60px] rounded-[5px] overflow-hidden mt-[50px] flex items-center justify-center'>
-				{/* Email link */}
-				<a
-					href='mailto:femifadiya.segun@yahoo.com'
-					target='_blank'
-					rel='noreferrer'
-					className='h-full w-full'>
-					<div className='h-full w-full bg-[var(--fff)] text-slate-100 flex gap-[10px] flex-col justify-center items-center hover:bg-[var(--sss)] ease duration-[1s] rounded-[5px]  hover:shadow-inner cursor-pointers'>
-						<FiMail size={25} />
-						<p className='md:text-xl text-sm'>Email</p>
-					</div>
-				</a>
-				{/* Medium link */}
-				<a
-					href='https://medium.com/@femifadiya.segun'
-					target='_blank'
-					rel='noreferrer'
-					className='md:block hidden h-full w-full'>
-					<div className='h-full w-full bg-[var(--fff)] text-slate-100 flex rounded-[5px]  gap-[10px] flex-col justify-center items-center ease duration-[1s]  hover:shadow-inner hover:bg-[var(--sss)] cursor-pointer'>
-						<FaMedium size={25} />
-						<p className=' md:text-xl text-sm'>Medium Blog</p>
-					</div>
-				</a>
-				{/* linkedin link */}
-				<a
-					href='https://ng.linkedin.com/in/femi-fadiya-segun-pelumi'
-					target='_blank'
-					rel='noreferrer'
-					className='h-full w-full'>
-					<div className='h-full w-full bg-[var(--fff)] text-slate-100 flex gap-[10px] flex-col rounded-[5px] justify-center items-center ease duration-[1s]  hover:shadow-inner hover:bg-[var(--sss)] cursor-pointer'>
-						<FaLinkedinIn size={25} />
-						<p className=' md:text-xl text-sm'>LinkedIn</p>
-					</div>
-				</a>
+			<div className='mt-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16'>
+				{/* channels */}
+				<div className='space-y-2'>
+					{CHANNELS.map((c, i) => {
+						const Icon = c.icon;
+						return (
+							<Reveal key={c.label} delay={i * 0.06}>
+								<a
+									href={c.href}
+									target={c.href.startsWith('mailto') ? undefined : '_blank'}
+									rel='noreferrer'
+									data-cursor='OPEN'
+									className='group flex items-center justify-between border border-[#241c12] bg-[#0b0906] px-5 py-4 transition-all duration-400 hover:border-[var(--spice)]/60 hover:bg-[#14100a]'>
+									<span className='flex items-center gap-4'>
+										<Icon size={16} className='text-[var(--spice)]' />
+										<span className='flex flex-col'>
+											<span className='font-mono text-[9px] uppercase tracking-[0.26em] text-[var(--sand-dark)]'>
+												{c.label}
+											</span>
+											<span className='mt-0.5 font-mono text-[11px] tracking-wide text-[var(--sand-dim)] group-hover:text-[var(--sand)]'>
+												{c.value}
+											</span>
+										</span>
+									</span>
+									<span className='font-mono text-[11px] text-[var(--sand-dark)] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--spice)]'>
+										↗
+									</span>
+								</a>
+							</Reveal>
+						);
+					})}
 
-				{/* Whatsapp link */}
-				<a
-					href='http://wa.me/2347038329044'
-					target='_blank'
-					rel='noreferrer'
-					className='h-full w-full'>
-					<div className='h-full w-full bg-[var(--fff)] text-slate-100 flex gap-[10px] flex-col justify-center items-center hover:bg-[var(--sss)] ease duration-[1s] rounded-[5px]  hover:shadow-inner cursor-pointers'>
-						<FaWhatsapp size={25} />
-						<p className='md:text-xl text-sm'>Whatsapp</p>
-					</div>
-				</a>
-			</div>
-
-			{/* the address section */}
-			<div className='containers flex justify-center lg:flex-row flex-col lg:w-[90vw] lg:mx-[5vw] pt-[50px] gap-[40px]'>
-				<div className='right lg:w-[50vw] w-full'>
-					<h4 className='text-md md:text-xl font-bold text-[var(--secondary)] mb-[20px] text-center'>
-						Can't Use Those Options? Fill This Instead
-					</h4>
-					{/* the form section */}
-					<Form />
+					<Reveal delay={0.35} className='pt-4'>
+						<p className='font-serif-alt text-lg italic leading-relaxed text-[var(--sand-dim)]'>
+							“A beginning is the time for taking the most delicate care.”
+						</p>
+						<p className='mt-2 font-mono text-[9px] uppercase tracking-[0.26em] text-[var(--sand-dark)]'>
+							Tell me what you want to build.
+						</p>
+					</Reveal>
 				</div>
+
+				{/* form */}
+				<Reveal delay={0.15}>
+					<div className='hud hud-corners relative p-6 md:p-8'>
+						<div className='mb-6 flex items-center justify-between'>
+							<h3 className='font-display text-base uppercase tracking-[0.14em] text-[var(--sand)]'>
+								Transmission
+							</h3>
+							<span className='flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--spice)]'>
+								<span className='h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--spice)]' />
+								open
+							</span>
+						</div>
+						<Form />
+						<p className='mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-[var(--sand-dark)]'>
+							Your message goes straight to my inbox. No middlemen, no worms.
+						</p>
+					</div>
+				</Reveal>
 			</div>
-		</section>
-	);
-};
+
+			<Reveal delay={0.2} className='mt-16 flex justify-center'>
+				<Magnetic>
+					<a href={`mailto:${profile.email}`} data-cursor='MAIL' className='btn-sietch'>
+						<FiPhone size={14} />
+						Start a conversation
+					</a>
+				</Magnetic>
+			</Reveal>
+		</div>
+	</section>
+);
 
 export default Contact;

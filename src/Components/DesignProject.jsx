@@ -1,69 +1,77 @@
-import React from "react";
-import { useState } from "react";
-// import { ProjectDesignArray } from "../Objects/projectArr.js";
-import random from "../assets/random.png";
-import NewDesignProject from "../sections/NewDesignProject.jsx";
-import {DesignProjectData} from "../Objects/DesignProjectData"
-const DesignProjects = ({modalIsOn, setmodalIsOn}) => {
-	const [popupDetails, setpopupDetails] = useState("default");
-	
+import React from 'react';
+import { useState } from 'react';
+import random from '../assets/random.png';
+import NewDesignProject from '../sections/NewDesignProject.jsx';
+import { DesignProjectData } from '../Objects/DesignProjectData';
+import { TiltCard } from './Motion';
+
+const DesignProjects = ({ modalIsOn, setmodalIsOn }) => {
+	const [popupDetails, setpopupDetails] = useState('default');
+
 	return (
-		<div className="flex justify-center md:items-center gap-[2px] mt-[40px] flex-wrap">
+		<div className='flex flex-wrap justify-center gap-5 md:gap-6'>
 			{modalIsOn ? (
-				//if true
-				<NewDesignProject popupDetails={popupDetails}  modalIsOn={modalIsOn} setmodalIsOn={setmodalIsOn} />
+				<NewDesignProject popupDetails={popupDetails} modalIsOn={modalIsOn} setmodalIsOn={setmodalIsOn} />
 			) : (
-				//if false
-				""
+				''
 			)}
-			{DesignProjectData.map((e) => {
-				return (
+			{DesignProjectData.map((e, idx) => (
+				<TiltCard key={`${e.id}-${idx}`} strength={6} className='w-[calc(50%-10px)] sm:w-[240px]'>
 					<div
-						className="mx-[10px]  cursor-pointer"
-						key={e.id}
+						className='group cursor-pointer'
+						data-cursor='VIEW'
 						onClick={() => {
 							setpopupDetails([e]);
 							setmodalIsOn(!modalIsOn);
 						}}>
-						<div className="w-[130px] h-[130px] md:w-[250px] md:h-[250px] shadow-lg rounded-[8px] overflow-hidden relative">
+						<div className='relative aspect-square overflow-hidden border border-[#2b2115] bg-[#100c07]'>
 							<img
 								src={e.coverImg}
-								alt=""
-								className="object-cover w-[150px] h-[150px] md:w-[250px] md:h-[250px] hover:scale-125  hover:grayscale ease duration-1000"
+								alt={e.title}
+								className='h-full w-full object-cover opacity-80 grayscale-[0.3] transition-all duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:grayscale-0'
 							/>
-							<p className="absolute top-[10px] right-[10px]  bg-[var(--bg)] text-white px-[10px] py-[5px] rounded-full md:text-sm text-[10px] border-[2px] border-white">
+							<div className='absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(5,4,3,0.92))]' />
+							<span className='absolute right-2 top-2 border border-[var(--spice)]/50 bg-[#050403]/80 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-[var(--spice)]'>
 								{e.category}
-							</p>
+							</span>
+							<div className='absolute inset-x-0 bottom-0 p-3'>
+								<p className='font-display text-[11px] uppercase leading-snug tracking-[0.08em] text-[var(--sand)]'>
+									{e.title}
+								</p>
+								<span className='mt-1 block h-[1px] w-0 bg-[var(--spice)] transition-all duration-500 group-hover:w-full' />
+							</div>
 						</div>
-						<p className="text-white  text-center mt-[10px] mb-[24px] md:w-full w-[130px] text-[14px] hover:text-[var(--secondary)] duration-300 ease">
-							{e.title}
-						</p>
 					</div>
-				);
-			})
-				
-			}
-			{/* Other random design box */}
-			<a
-				className="cursor-pointer"
-				href="https://sprinkle-fern-c4b.notion.site/My-Random-Designs-37a8817e0b1744a89ef005f0a6ce389c"
-				target="-blank">
-				<div className="w-[150px] h-[150px] md:w-[250px] md:h-[250px] shadow-lg rounded-[16px] overflow-hidden relative">
-					<img
-						src={random}
-						alt=""
-						className="object-cover w-[150px] h-[150px] md:w-[250px] md:h-[250px] hover:w-[300px] hover:h-[300px] hover:grayscale ease duration-1000"
-					/>
-					<p className="absolute top-[10px] right-[10px]  bg-[var(--bg)] text-white px-[10px] py-[5px] rounded-full md:text-sm text-[10px] border-[2px] border-white">
-								Notion Page
-							</p>
-				</div>
-				<p className="text-white  text-center mt-[10px] mb-[24px] text-[14px] hover:text-[var(--secondary)] duration-300 ease">
-					Random Designs
-				</p>
-			</a>
+				</TiltCard>
+			))}
 
-			
+			{/* random designs */}
+			<TiltCard strength={6} className='w-[calc(50%-10px)] sm:w-[240px]'>
+				<a
+					href='https://sprinkle-fern-c4b.notion.site/My-Random-Designs-37a8817e0b1744a89ef005f0a6ce389c'
+					target='_blank'
+					rel='noreferrer'
+					className='group block'
+					data-cursor='NOTION'>
+					<div className='relative aspect-square overflow-hidden border border-[#2b2115] bg-[#100c07]'>
+						<img
+							src={random}
+							alt='Random designs'
+							className='h-full w-full object-cover opacity-80 grayscale-[0.3] transition-all duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:grayscale-0'
+						/>
+						<div className='absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(5,4,3,0.92))]' />
+						<span className='absolute right-2 top-2 border border-[var(--gold)]/50 bg-[#050403]/80 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-[var(--gold)]'>
+							Notion
+						</span>
+						<div className='absolute inset-x-0 bottom-0 p-3'>
+							<p className='font-display text-[11px] uppercase leading-snug tracking-[0.08em] text-[var(--sand)]'>
+								Random designs
+							</p>
+							<span className='mt-1 block h-[1px] w-0 bg-[var(--gold)] transition-all duration-500 group-hover:w-full' />
+						</div>
+					</div>
+				</a>
+			</TiltCard>
 		</div>
 	);
 };
