@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SectionTitle, Reveal, TiltCard, Glossary, Stars } from '../Components/Motion';
 import { profile, education, metrics } from '../Objects/cvData';
@@ -22,6 +22,12 @@ const FACTS = [
 const About = () => {
 	const [img, setImg] = useState(0);
 	const images = [me, me2, me3];
+
+	/* change the portrait by itself every 5 seconds */
+	useEffect(() => {
+		const id = setInterval(() => setImg((i) => (i + 1) % images.length), 5000);
+		return () => clearInterval(id);
+	}, [img, images.length]);
 
 	return (
 		<section
