@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SectionTitle, Reveal, Stars } from '../Components/Motion';
+import { avatars } from '../Objects/avatars';
 import { experience, selectedProjects } from '../Objects/cvData';
 import { FiChevronDown } from 'react-icons/fi';
 
@@ -112,6 +113,7 @@ const Experience = () => (
 				small='Missions 05'
 				large='Job history'
 				note='Two missions, one rule: find the truth in the data, then remove the cause.'
+				avatar={avatars.experience}
 			/>
 
 			<div className='relative mt-14'>

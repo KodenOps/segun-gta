@@ -153,10 +153,18 @@ export const Glossary = ({ word, note }) => (
 /* ------------------------------------------------------------------ */
 /* SectionTitle: eyebrow + display heading + rule                      */
 /* ------------------------------------------------------------------ */
-export const SectionTitle = ({ small, large, note, align = 'center' }) => {
+export const SectionTitle = ({ small, large, note, align = 'center', avatar }) => {
 	const alignCls = align === 'left' ? 'items-start text-left' : 'items-center text-center';
 	return (
 		<Reveal className={`flex flex-col ${alignCls} gap-4`}>
+			{avatar && (
+				<span className='avatar-badge'>
+					<span className='avatar-frame'>
+						<img src={avatar.src} alt={avatar.alt} width='96' height='96' decoding='async' />
+						<span className='avatar-scan' aria-hidden='true' />
+					</span>
+				</span>
+			)}
 			<div className='flex items-center gap-3'>
 				<span className='h-[1px] w-8 bg-[var(--water)]/70' />
 				<span className='eyebrow'>{small}</span>

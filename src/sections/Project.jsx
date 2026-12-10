@@ -16,6 +16,7 @@ import {
 	FiZap,
 } from 'react-icons/fi';
 import { Reveal, SectionTitle, TiltCard } from '../Components/Motion';
+import { avatars } from '../Objects/avatars';
 import { garageProjects } from '../Objects/garageProjects';
 
 const SECTIONS = [
@@ -247,6 +248,7 @@ const Project = ({ modalIsOn, setmodalIsOn }) => {
 					small='Garage 06 · Case files'
 					large='Built for the mission'
 					note='Two production projects and one clearly marked release-pipeline concept. Open a file for the problem, decisions, build steps and lessons.'
+					avatar={avatars.project}
 				/>
 
 				<div className='mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3'>

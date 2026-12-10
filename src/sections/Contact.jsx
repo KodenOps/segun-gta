@@ -1,6 +1,7 @@
 import React from 'react';
 import Form from '../Components/Form';
 import { SectionTitle, Reveal, Magnetic } from '../Components/Motion';
+import { avatars } from '../Objects/avatars';
 import { profile } from '../Objects/cvData';
 import { FaWhatsapp, FaLinkedinIn, FaBlog } from 'react-icons/fa';
 import { FiMail, FiPhone } from 'react-icons/fi';
@@ -24,6 +25,7 @@ const Contact = () => (
 				small='Payphone 08'
 				large='Make the call'
 				note='All lines lead to me. Pick a channel, or drop a message in the box.'
+				avatar={avatars.contact}
 			/>
 
 			<div className='mt-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16'>

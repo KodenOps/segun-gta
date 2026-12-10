@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SectionTitle, Reveal } from '../Components/Motion';
+import { avatars } from '../Objects/avatars';
 import { skillGroups } from '../Objects/cvData';
 import skills from '../Objects/skillsArr';
 
@@ -36,6 +37,7 @@ const Skills = () => {
 					small='Loadout 04'
 					large='Choose your weapon'
 					note='Five classes. Spin the wheel or use the arrow keys. The panel shows what each one holds.'
+					avatar={avatars.skills}
 				/>
 
 				<div className='mt-14 grid gap-10 lg:grid-cols-[440px_1fr] lg:items-center lg:gap-16'>

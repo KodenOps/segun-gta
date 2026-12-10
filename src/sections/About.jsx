@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { SectionTitle, Reveal, TiltCard, Glossary, Stars } from '../Components/Motion';
 import { profile, education, metrics } from '../Objects/cvData';
 import { playerStats } from '../Objects/viceData';
+import { avatars } from '../Objects/avatars';
 import me from '../assets/me.png';
 import me2 from '../assets/me2.png';
 import me3 from '../assets/me3.png';
@@ -113,7 +114,12 @@ const About = () => {
 
 				{/* text */}
 				<div className='order-1 lg:order-2'>
-					<SectionTitle small='Character 02' large='Meet the operator' align='left' />
+					<SectionTitle
+						small='Character 02'
+						large='Meet the operator'
+						align='left'
+						avatar={avatars.about}
+					/>
 
 					<Reveal delay={0.1}>
 						<p className='mt-7 text-lg leading-[1.8] text-[var(--sand-dim)] md:text-xl'>

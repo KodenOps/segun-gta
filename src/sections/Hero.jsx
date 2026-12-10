@@ -6,6 +6,7 @@ import ViceSky from '../Components/ViceSky';
 import { SplitText, Magnetic, Stars } from '../Components/Motion';
 import { profile } from '../Objects/cvData';
 import { playerStats } from '../Objects/viceData';
+import { avatars } from '../Objects/avatars';
 import cv from '../assets/doc/Segun_Femi-Fadiya_SRE_support.pdf'
 import { MdCloudDownload } from 'react-icons/md';
 import { FiArrowDownRight } from 'react-icons/fi';
@@ -24,9 +25,11 @@ const PlayerCard = () => (
 		</div>
 
 		<div className='flex items-center gap-3 border-b border-[#f6ecff]/10 pb-4'>
-			<div className='flex h-12 w-12 items-center justify-center border border-[var(--spice)]/60 bg-[var(--spice)]/10 font-display text-xl text-[var(--spice)]'>
-				SF
-			</div>
+			<img
+				src={avatars.hero.src}
+				alt={avatars.hero.alt}
+				className='h-12 w-12 border border-[var(--spice)]/60 object-cover'
+			/>
 			<div>
 				<p className='font-display text-base uppercase tracking-[0.1em] text-[var(--sand)]'>
 					{profile.first} {profile.last}

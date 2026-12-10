@@ -1,5 +1,6 @@
 import React from 'react';
 import { Reveal, TiltCard, SectionTitle } from '../Components/Motion';
+import { avatars } from '../Objects/avatars';
 import { certifications, education } from '../Objects/cvData';
 import { FiAward } from 'react-icons/fi';
 import { IoSchoolOutline } from 'react-icons/io5';
@@ -13,6 +14,7 @@ const Certifications = () => (
 				small='Trophies 07'
 				large='Unlocked'
 				note='Three trophies, earned the slow way. Plus the degree that started it.'
+				avatar={avatars.cert}
 			/>
 
 			<div className='mt-12 grid gap-5 md:grid-cols-3'>
