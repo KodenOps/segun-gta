@@ -59,7 +59,7 @@ export const garageProjects = [
 	{
 		id: 'production-cicd-blueprint',
 		code: '03',
-		status: 'CONCEPT BLUEPRINT',
+		status: 'FIELD REPORT',
 		icon: FiGitBranch,
 		artClass: 'bg-[linear-gradient(135deg,#1b0b27,#082126)]',
 		title: 'Production CI/CD Release Pipeline',
