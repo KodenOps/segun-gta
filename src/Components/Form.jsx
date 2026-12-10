@@ -21,11 +21,11 @@ const Form = () => {
 			.then(
 				(result) => {
 					console.log(result.text);
-					toast.success('Mail sent. The spice flows.', { theme: 'dark' });
+					toast.success('Message sent. Line is clear.', { theme: 'dark' });
 				},
 				(error) => {
 					console.log(error.text);
-					toast.error('The transmission failed. Try again.', { theme: 'dark' });
+					toast.error('The line dropped. Try again.', { theme: 'dark' });
 				}
 			)
 			.finally(() => setSending(false));

@@ -25,9 +25,9 @@ export const SplitText = ({ text, className = '', letterClassName = '', delay = 
 				key={`${ch}-${i}`}
 				aria-hidden='true'
 				className={`inline-block ${letterClassName}`}
-				initial={{ opacity: 0, y: '0.5em', rotateX: -70 }}
-				animate={{ opacity: 1, y: 0, rotateX: 0 }}
-				transition={{ duration: 0.85, delay: delay + i * step, ease: [0.22, 1, 0.36, 1] }}>
+				initial={{ opacity: 0, y: '0.6em', rotateX: -75, scale: 0.85 }}
+				animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+				transition={{ duration: 0.9, delay: delay + i * step, ease: [0.22, 1, 0.36, 1] }}>
 				{ch === ' ' ? '\u00A0' : ch}
 			</motion.span>
 		))}
@@ -68,7 +68,7 @@ export const TiltCard = ({ children, className = '', strength = 9, glare = true 
 						className='pointer-events-none absolute inset-0 transition-opacity duration-500'
 						style={{
 							opacity: glarePos.on ? 1 : 0,
-							background: `radial-gradient(320px circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,157,77,0.16), transparent 65%)`,
+							background: `radial-gradient(320px circle at ${glarePos.x}% ${glarePos.y}%, rgba(62,233,255,0.16), transparent 65%)`,
 						}}
 					/>
 				)}
@@ -141,7 +141,7 @@ export const Magnetic = ({ children, className = '', pull = 14 }) => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Glossary: Dune word with a hover note                               */
+/* Glossary: term with a hover note                                    */
 /* ------------------------------------------------------------------ */
 export const Glossary = ({ word, note }) => (
 	<span className='gloss'>
@@ -158,15 +158,15 @@ export const SectionTitle = ({ small, large, note, align = 'center' }) => {
 	return (
 		<Reveal className={`flex flex-col ${alignCls} gap-4`}>
 			<div className='flex items-center gap-3'>
-				<span className='h-[1px] w-8 bg-[var(--spice)]/70' />
+				<span className='h-[1px] w-8 bg-[var(--water)]/70' />
 				<span className='eyebrow'>{small}</span>
 				<span className='h-[1px] w-8 bg-[var(--spice)]/70' />
 			</div>
-			<h2 className='font-display sand-text text-[clamp(1.9rem,4.4vw,3.4rem)] leading-[1.05] font-bold uppercase'>
+			<h2 className='font-display chrome-text text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.02] uppercase'>
 				{large}
 			</h2>
 			{note && (
-				<p className='font-serif-alt text-[var(--sand-dim)] text-lg md:text-xl max-w-2xl leading-relaxed'>
+				<p className='font-sans text-[var(--sand-dim)] text-base md:text-lg max-w-2xl leading-relaxed'>
 					{note}
 				</p>
 			)}
@@ -175,7 +175,25 @@ export const SectionTitle = ({ small, large, note, align = 'center' }) => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Parallax: moves children with scroll                                */
+/* Stars: wanted level                                                 */
+/* ------------------------------------------------------------------ */
+export const Stars = ({ count = 5, size = 12, className = '' }) => (
+	<span className={`inline-flex items-center gap-1 ${className}`} aria-hidden='true'>
+		{Array.from({ length: 5 }).map((_, i) => (
+			<svg key={i} width={size} height={size} viewBox='0 0 24 24'>
+				<path
+					d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'
+					fill={i < count ? '#ffc247' : 'rgba(246,236,255,0.16)'}
+					stroke={i < count ? '#ffc247' : 'rgba(246,236,255,0.3)'}
+					strokeWidth='1'
+				/>
+			</svg>
+		))}
+	</span>
+);
+
+/* ------------------------------------------------------------------ */
+/* Parallax helper                                                     */
 /* ------------------------------------------------------------------ */
 export const useParallax = (value, distance) => {
 	const y = useTransform(value, [0, 1], [0, distance]);

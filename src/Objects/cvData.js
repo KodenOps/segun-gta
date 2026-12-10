@@ -171,7 +171,7 @@ export const skillGroups = [
 		id: 'observability',
 		title: 'Observability',
 		mark: 'I',
-		line: 'See the whole desert before the storm.',
+		line: 'See the whole city before it goes dark.',
 		items: [
 			{ name: 'Elastic Stack (APM, Kibana, Logstash, Elastic Agent)', level: 95 },
 			{ name: 'Dynatrace', level: 92 },
@@ -187,7 +187,7 @@ export const skillGroups = [
 		id: 'reliability',
 		title: 'Reliability Engineering',
 		mark: 'II',
-		line: 'The spice must flow. So must the service.',
+		line: 'The traffic must flow. So must the service.',
 		items: [
 			{ name: 'SLI / SLO design and error budgets', level: 94 },
 			{ name: 'Incident, problem and change management', level: 95 },
@@ -202,7 +202,7 @@ export const skillGroups = [
 		id: 'platforms',
 		title: 'Platforms',
 		mark: 'III',
-		line: 'Ground you can stand on.',
+		line: 'Solid ground under every ride.',
 		items: [
 			{ name: 'OpenShift', level: 93 },
 			{ name: 'Kubernetes', level: 91 },
@@ -215,7 +215,7 @@ export const skillGroups = [
 		id: 'automation',
 		title: 'Automation & Delivery',
 		mark: 'IV',
-		line: 'Let the machine carry the water.',
+		line: 'Let the machine drive itself.',
 		items: [
 			{ name: 'Terraform', level: 82 },
 			{ name: 'Ansible', level: 90 },
@@ -228,7 +228,7 @@ export const skillGroups = [
 		id: 'data',
 		title: 'Data & Tooling',
 		mark: 'V',
-		line: 'Read the records. Find the lie.',
+		line: 'Read the records. Find the cause.',
 		items: [
 			{ name: 'SQL', level: 88 },
 			{ name: 'Oracle Database', level: 82 },
@@ -240,10 +240,9 @@ export const skillGroups = [
 ];
 
 export const glossary = {
-	arrakis: 'Arrakis: the desert planet. Here, it is production: hot, dry, and full of things that want to page you.',
-	sietch: 'Sietch: a safe place in the desert. Here, it is a system that stays up.',
-	spice: 'Spice: the most valuable substance in the universe. Here, it is telemetry.',
-	worm: 'Shai-Hulud: the great worm. Here, it is the incident that eats your weekend.',
-	fremen: 'Fremen: desert people who survive by reading the land. Here, it is on-call engineers.',
-	kanly: 'Kanly: formal vendetta. Here, it is a flaky test you never forgive.',
+	traffic: 'Traffic: requests in and out of the bank. Here, it is load.',
+	uptime: 'Uptime: the city stays lit. Here, it is a service that answers.',
+	latency: 'Latency: the wait at the lights. Here, it is slow response time.',
+	wanted: 'Wanted level: how loud an incident is. Five stars means a war room.',
+	radio: 'Radio: what plays while you drive. Here, it is the tool you reach for.',
 };
