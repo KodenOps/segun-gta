@@ -154,7 +154,10 @@ export const Glossary = ({ word, note }) => (
 /* SectionTitle: eyebrow + display heading + rule                      */
 /* ------------------------------------------------------------------ */
 export const SectionTitle = ({ small, large, note, align = 'center', avatar }) => {
-	const alignCls = align === 'left' ? 'items-start text-left' : 'items-center text-center';
+	const alignCls =
+		align === 'left'
+			? 'items-center text-center md:items-start md:text-left'
+			: 'items-center text-center';
 	return (
 		<Reveal className={`flex flex-col ${alignCls} gap-4`}>
 			{avatar && (

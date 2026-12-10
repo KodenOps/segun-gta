@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Counter, Reveal } from '../Components/Motion';
 import { metrics, caseStudy } from '../Objects/cvData';
+import { avatars } from '../Objects/avatars';
 
 const Metrics = () => {
 	const [open, setOpen] = useState(0);
@@ -15,6 +16,18 @@ const Metrics = () => {
 
 			<div className='relative mx-auto w-full max-w-[1240px] px-6 md:px-10'>
 				<Reveal className='mb-10 flex flex-col items-center gap-3 text-center'>
+					<span className='avatar-badge'>
+						<span className='avatar-frame'>
+							<img
+								src={avatars.metrics.src}
+								alt={avatars.metrics.alt}
+								width='96'
+								height='96'
+								decoding='async'
+							/>
+							<span className='avatar-scan' aria-hidden='true' />
+						</span>
+					</span>
 					<span className='sticker sticker-pink'>High score</span>
 					<h2 className='font-display chrome-text text-[clamp(1.9rem,4vw,3rem)] uppercase'>
 						Numbers on the board
