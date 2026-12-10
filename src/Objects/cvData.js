@@ -8,8 +8,7 @@ export const profile = {
 	email: 'femifadiya.segun@yahoo.com',
 	phone: '+234 703 832 9044',
 	linkedin: 'https://ng.linkedin.com/in/femi-fadiya-segun-pelumi',
-	medium: 'https://medium.com/@femifadiya.segun',
-	behance: 'https://www.behance.net/segunfadiya',
+	hashnode: 'https://kodenops.hashnode.dev/',
 	whatsapp: 'http://wa.me/2347038329044',
 	summary:
 		'Site Reliability Engineer at a major Nigerian bank (Standard Bank Group), responsible for the reliability of 300+ microservices on OpenShift and monitoring about 200 GB of telemetry a day. I correlate metrics, traces and logs to isolate the failing component, restore service fast and remove the cause.',

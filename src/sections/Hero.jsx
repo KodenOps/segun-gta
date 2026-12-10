@@ -6,7 +6,7 @@ import ViceSky from '../Components/ViceSky';
 import { SplitText, Magnetic, Stars } from '../Components/Motion';
 import { profile } from '../Objects/cvData';
 import { playerStats } from '../Objects/viceData';
-import cv from '../assets/doc/Femi_Fadiya_Segun Pelumi _ CV _sre_devops.pdf';
+import cv from '../assets/doc/Segun_Femi-Fadiya_SRE_support.pdf'
 import { MdCloudDownload } from 'react-icons/md';
 import { FiArrowDownRight } from 'react-icons/fi';
 
@@ -29,7 +29,7 @@ const PlayerCard = () => (
 			</div>
 			<div>
 				<p className='font-display text-base uppercase tracking-[0.1em] text-[var(--sand)]'>
-					{profile.first} {profile.last.split('-')[0]}
+					{profile.first} {profile.last}
 				</p>
 				<p className='font-mono text-[8px] uppercase tracking-[0.2em] text-[var(--sand-dark)]'>
 					{profile.role} · {profile.location}

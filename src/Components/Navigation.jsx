@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AiOutlineMenu, AiOutlineClose } from 'react-icons/ai';
 import { MdCloudDownload } from 'react-icons/md';
 import { motion, AnimatePresence } from 'framer-motion';
-import cv from '../assets/doc/Femi_Fadiya_Segun Pelumi _ CV _sre_devops.pdf';
+import cv from '../assets/doc/Segun_Femi-Fadiya_SRE_support.pdf';
 import { chapters } from '../Objects/viceData';
 
 const Navigation = ({ modalIsOn, setmodalIsOn }) => {

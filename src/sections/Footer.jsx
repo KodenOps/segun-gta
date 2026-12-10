@@ -1,6 +1,6 @@
 import React from 'react';
 import { profile } from '../Objects/cvData';
-import { FaMedium, FaLinkedinIn, FaBehance, FaGithub } from 'react-icons/fa';
+import {  FaLinkedinIn, FaGithub, FaBlog } from 'react-icons/fa';
 import { Stars } from '../Components/Motion';
 
 const Footer = () => {
@@ -26,8 +26,7 @@ const Footer = () => {
 					<div className='flex items-center gap-3'>
 						{[
 							{ href: profile.linkedin, icon: FaLinkedinIn, label: 'LinkedIn' },
-							{ href: profile.medium, icon: FaMedium, label: 'Medium' },
-							{ href: profile.behance, icon: FaBehance, label: 'Behance' },
+							{ href: profile.hashnode, icon: FaBlog, label: 'Blog' },
 							{ href: 'https://github.com/KodenOps', icon: FaGithub, label: 'GitHub' },
 						].map((s) => {
 							const Icon = s.icon;

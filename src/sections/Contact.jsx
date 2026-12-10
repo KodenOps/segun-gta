@@ -2,15 +2,14 @@ import React from 'react';
 import Form from '../Components/Form';
 import { SectionTitle, Reveal, Magnetic } from '../Components/Motion';
 import { profile } from '../Objects/cvData';
-import { FaWhatsapp, FaLinkedinIn, FaMedium, FaBehance } from 'react-icons/fa';
+import { FaWhatsapp, FaLinkedinIn, FaBlog } from 'react-icons/fa';
 import { FiMail, FiPhone } from 'react-icons/fi';
 
 const CHANNELS = [
 	{ label: 'E-mail', value: profile.email, href: `mailto:${profile.email}`, icon: FiMail, note: 'Best for work' },
 	{ label: 'Phone', value: profile.phone, href: profile.whatsapp, icon: FaWhatsapp, note: 'Lagos hours' },
 	{ label: 'LinkedIn', value: 'femi-fadiya-segun-pelumi', href: profile.linkedin, icon: FaLinkedinIn, note: 'Full history' },
-	{ label: 'Medium', value: '@femifadiya.segun', href: profile.medium, icon: FaMedium, note: 'Field notes' },
-	{ label: 'Behance', value: 'segunfadiya', href: profile.behance, icon: FaBehance, note: 'Design work' },
+	{ label: 'Blog', value: 'kodenops.hashnode.dev', href: profile.hashnode, icon: FaBlog, note: 'Field notes' },
 ];
 
 const Contact = () => (
