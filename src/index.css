@@ -517,6 +517,22 @@ html.cursor-hud-on * {
 	to { transform: translateY(26px); }
 }
 
+/* on small screens keep the sun out of the text, top right corner */
+@media (max-width: 767px) {
+	.vice-sun {
+		right: -20px !important;
+		top: 54px !important;
+		width: 120px !important;
+		height: 120px !important;
+		opacity: 0.85;
+		box-shadow: 0 0 60px 14px rgba(255, 62, 136, 0.25), 0 0 120px 30px rgba(255, 154, 61, 0.12);
+	}
+
+	.sun-halo {
+		display: none;
+	}
+}
+
 .sun-halo {
 	position: absolute;
 	border-radius: 50%;
