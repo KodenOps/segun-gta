@@ -11,6 +11,8 @@ const CursorHUD = () => {
 
 	useEffect(() => {
 		if (!window.matchMedia('(pointer: fine)').matches) return;
+		// The native cursor is only hidden while this HUD is on screen.
+		document.documentElement.classList.add('cursor-hud-on');
 		setEnabled(true);
 
 		const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -18,6 +20,7 @@ const CursorHUD = () => {
 		let raf;
 
 		const onMove = (e) => {
+			if (e.pointerType === 'touch') return;
 			target.x = e.clientX;
 			target.y = e.clientY;
 			const el = e.target.closest('a,button,[data-cursor]');
@@ -43,13 +46,14 @@ const CursorHUD = () => {
 		return () => {
 			window.removeEventListener('mousemove', onMove);
 			cancelAnimationFrame(raf);
+			document.documentElement.classList.remove('cursor-hud-on');
 		};
 	}, []);
 
 	if (!enabled) return null;
 
 	return (
-		<div className='pointer-events-none fixed inset-0 z-[9999] hidden md:block'>
+		<div className='pointer-events-none fixed inset-0 z-[2147483646]'>
 			<div
 				ref={ring}
 				className='absolute left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-300'

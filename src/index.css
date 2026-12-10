@@ -45,12 +45,11 @@ body {
 	overflow-x: hidden;
 }
 
-@media (pointer: fine) {
-	body,
-	a,
-	button {
-		cursor: none;
-	}
+/* The native cursor is hidden only when the spice cursor is mounted.
+   If that HUD is not on screen, the normal cursor stays. */
+html.cursor-hud-on,
+html.cursor-hud-on * {
+	cursor: none !important;
 }
 
 ::selection {
