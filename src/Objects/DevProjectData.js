@@ -40,24 +40,18 @@ import fleetz from '../assets/fleetz/fleetz.png';
 
 // manee
 import manee from '../assets/manee/manee-cover.png';
-import airtime from '../assets/manee/airtime.png';
-import dash from '../assets/manee/dash.png';
 import login from '../assets/manee/login.png';
-import transfer from '../assets/manee/transfer.png';
 import login_light from '../assets/manee/login-light.png';
 // icons imports
 import {
 	FaChartArea,
 	FaCss3,
-	FaDashcube,
 	FaDatabase,
 	FaIcons,
 	FaReact,
-	FaThemeco,
-	FaThemeisle,
 } from 'react-icons/fa';
 
-import { MdDashboard, MdEmail, MdNotificationImportant } from 'react-icons/md';
+import { MdDashboard, MdEmail } from 'react-icons/md';
 import {
 	SiIcon,
 	SiRedux,
