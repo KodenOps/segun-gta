@@ -134,7 +134,6 @@ export const sideGigs = [
 		title: 'Mary Boateng Portfolio',
 		period: '2026 · Personal client build',
 		tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Motion', 'Lenis'],
-		repo: 'https://github.com/KodenOps/boateng',
 		live: 'https://mary-boateng.vercel.app',
 		focus: 'Portfolio site for a social media creative and editor',
 		outcome: [
@@ -176,7 +175,6 @@ export const sideGigs = [
 		title: 'Okon John Portfolio',
 		period: '2026 · Personal client build',
 		tools: ['React', 'TypeScript', 'Vite', 'CSS', 'Motion'],
-		repo: 'https://github.com/KodenOps/okon-john',
 		live: 'https://okon-john.vercel.app',
 		focus: 'Single-page portfolio for a graphic designer and 3D artist',
 		outcome: [
@@ -218,7 +216,6 @@ export const sideGigs = [
 		title: 'Boateng Two · Paper-Cut Portfolio',
 		period: '2026 · Personal client build',
 		tools: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Motion', 'Lenis'],
-		repo: 'https://github.com/KodenOps/boateng-two',
 		live: 'https://boateng-two.vercel.app',
 		focus: 'A second, paper-cut version of the Mary Boateng portfolio',
 		outcome: [
@@ -260,7 +257,6 @@ export const sideGigs = [
 		title: 'MyCertifyHub · Exam Prep Platform',
 		period: '2026 · Side project',
 		tools: ['Next.js 15', 'TypeScript', 'Supabase', 'Tailwind CSS', 'PWA'],
-		repo: 'https://github.com/KodenOps/itil_test',
 		live: 'https://itil-v4.vercel.app',
 		focus: 'Exam practice platform with real exam conditions',
 		outcome: [
@@ -302,7 +298,6 @@ export const sideGigs = [
 		title: 'QueenFizzie · Beauty Storefront',
 		period: '2026 · Side client build',
 		tools: ['Next.js 13', 'React 18', 'Supabase', 'Redux Toolkit', 'Tailwind CSS', 'PWA'],
-		repo: 'https://github.com/KodenOps/ecommerce',
 		live: 'https://queens-plum.vercel.app',
 		focus: 'Full-stack online store for a Nigerian skincare brand',
 		outcome: [
@@ -344,7 +339,6 @@ export const sideGigs = [
 		title: 'Tech With Lumi · Training & Books',
 		period: '2026 · Side project',
 		tools: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Nodemailer'],
-		repo: 'https://github.com/KodenOps/techwithlumii',
 		live: 'https://techwithlumi.vercel.app',
 		focus: 'Site for tech training, bootcamps, books and consulting',
 		outcome: [

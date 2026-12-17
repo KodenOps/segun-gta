@@ -124,7 +124,7 @@ const Project = () => {
 						<p className='max-w-md text-sm leading-relaxed text-[var(--sand-dim)]'>
 							By the side, I build websites for people. It keeps my front-end skills sharp and
 							it is how I have fun outside of reliability work. Open any card for the story,
-							the build steps, the live site and the repo.
+							the build steps and the live site.
 						</p>
 					</div>
 

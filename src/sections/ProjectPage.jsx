@@ -113,15 +113,17 @@ const ProjectPage = () => {
 						</span>
 					</a>
 					<div className='flex items-center gap-3'>
-						<a
-							href={project.repo}
-							target='_blank'
-							rel='noreferrer'
-							className='btn-ghost !px-4 !py-2.5 !text-[10px]'
-							data-cursor='REPO'>
-							<FiGithub size={15} />
-							Repo
-						</a>
+						{project.repo && (
+							<a
+								href={project.repo}
+								target='_blank'
+								rel='noreferrer'
+								className='btn-ghost !px-4 !py-2.5 !text-[10px]'
+								data-cursor='REPO'>
+								<FiGithub size={15} />
+								Repo
+							</a>
+						)}
 						<a
 							href={cv}
 							target='_blank'
@@ -181,15 +183,17 @@ const ProjectPage = () => {
 										Visit live site
 									</a>
 								)}
-								<a
-									href={project.repo}
-									target='_blank'
-									rel='noreferrer'
-									className={project.live ? 'btn-ghost' : 'btn-sietch'}
-									data-cursor='REPO'>
-									<FiGithub size={16} />
-									View repo
-								</a>
+								{project.repo && (
+									<a
+										href={project.repo}
+										target='_blank'
+										rel='noreferrer'
+										className={project.live ? 'btn-ghost' : 'btn-sietch'}
+										data-cursor='REPO'>
+										<FiGithub size={16} />
+										View repo
+									</a>
+								)}
 								{project.showDiagram !== false && (
 									<a href='#architecture' className='btn-ghost' data-cursor='FLOW'>
 										<FiGitBranch size={15} />
@@ -406,15 +410,17 @@ const ProjectPage = () => {
 								Visit live site
 							</a>
 						)}
-						<a
-							href={project.repo}
-							target='_blank'
-							rel='noreferrer'
-							className={project.live ? 'btn-ghost' : 'btn-sietch'}
-							data-cursor='REPO'>
-							<FiGithub size={16} />
-							View repo
-						</a>
+						{project.repo && (
+							<a
+								href={project.repo}
+								target='_blank'
+								rel='noreferrer'
+								className={project.live ? 'btn-ghost' : 'btn-sietch'}
+								data-cursor='REPO'>
+								<FiGithub size={16} />
+								View repo
+							</a>
+						)}
 						<a href='/#project' className='btn-ghost' data-cursor='BACK'>
 							<FiArrowLeft size={15} />
 							{isSideGig ? 'Back to side gigs' : 'Back to projects'}
