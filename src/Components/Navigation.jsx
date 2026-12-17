@@ -8,12 +8,28 @@ import { chapters } from '../Objects/viceData';
 const Navigation = ({ modalIsOn, setmodalIsOn }) => {
 	const [open, setOpen] = useState(false);
 	const [solid, setSolid] = useState(false);
+	const [active, setActive] = useState('home');
 
 	useEffect(() => {
-		const onScroll = () => setSolid(window.scrollY > 40);
+		const onScroll = () => {
+			setSolid(window.scrollY > 40);
+
+			let current = 'home';
+			for (const c of chapters) {
+				const el = document.getElementById(c.id);
+				if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) current = c.id;
+			}
+			const max = document.documentElement.scrollHeight - window.innerHeight;
+			if (max > 0 && window.scrollY >= max - 4) current = chapters[chapters.length - 1].id;
+			setActive(current);
+		};
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
+		window.addEventListener('resize', onScroll);
+		return () => {
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+		};
 	}, []);
 
 	const closeModal = () => {
@@ -51,12 +67,24 @@ const Navigation = ({ modalIsOn, setmodalIsOn }) => {
 							<a
 								href={`#${l.id}`}
 								onClick={closeModal}
-								className='group relative flex items-baseline gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--sand-dim)] transition-colors duration-300 hover:text-[var(--sand)]'>
-								<span className='text-[8px] text-[var(--water)]/70 transition-colors group-hover:text-[var(--spice)]'>
+								aria-current={active === l.id ? 'true' : undefined}
+								className={`group relative flex items-baseline gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+									active === l.id ? 'text-[var(--sand)]' : 'text-[var(--sand-dim)] hover:text-[var(--sand)]'
+								}`}>
+								<span
+									className={`text-[8px] transition-colors ${
+										active === l.id ? 'text-[var(--spice)]' : 'text-[var(--water)]/70 group-hover:text-[var(--spice)]'
+									}`}>
 									{l.mark || l.code.split('-')[1]}
 								</span>
 								{l.label}
-								<span className='absolute -bottom-2 left-0 h-[1px] w-0 bg-[var(--spice)] transition-all duration-500 group-hover:w-full' />
+								<span
+									className={`absolute -bottom-2 left-0 h-[1px] bg-[var(--spice)] transition-all duration-500 ${
+										active === l.id
+											? 'w-full shadow-[0_0_8px_rgba(255,46,136,0.9)]'
+											: 'w-0 group-hover:w-full'
+									}`}
+								/>
 							</a>
 						</li>
 					))}
@@ -105,9 +133,17 @@ const Navigation = ({ modalIsOn, setmodalIsOn }) => {
 											setOpen(false);
 											closeModal();
 										}}
-										className='flex items-baseline gap-4 border-b border-[#f6ecff]/10 py-3.5'>
+										aria-current={active === l.id ? 'true' : undefined}
+										className={`flex items-baseline gap-4 border-b py-3.5 transition-colors ${
+											active === l.id
+												? 'border-[var(--spice)]/60'
+												: 'border-[#f6ecff]/10'
+										}`}>
 										<span className='font-mono text-[10px] text-[var(--spice)]'>{l.code}</span>
-										<span className='font-display text-2xl uppercase tracking-[0.08em] text-[var(--sand)]'>
+										<span
+											className={`font-display text-2xl uppercase tracking-[0.08em] transition-colors ${
+												active === l.id ? 'text-[var(--spice)]' : 'text-[var(--sand)]'
+											}`}>
 											{l.label}
 										</span>
 									</a>
