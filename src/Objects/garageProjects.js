@@ -1,4 +1,13 @@
-import { FiActivity, FiCode, FiGitBranch, FiLayers, FiLayout, FiPenTool } from 'react-icons/fi';
+import {
+	FiActivity,
+	FiAward,
+	FiCode,
+	FiGitBranch,
+	FiLayers,
+	FiLayout,
+	FiPenTool,
+	FiShoppingBag,
+} from 'react-icons/fi';
 import { selectedProjects } from './cvData';
 
 const [dynatraceProject, elasticProject] = selectedProjects;
@@ -239,6 +248,90 @@ export const sideGigs = [
 			'A strong theme works when the details agree. When the loader, dividers and type all speak the same paper language, the site feels complete.',
 		biggerProblem:
 			'Shows that the same story can be told in two very different ways, so a client can pick the mood that fits the brand.',
+	},
+	{
+		id: 'mycertifyhub',
+		code: 'S4',
+		status: 'SIDE GIG',
+		icon: FiAward,
+		artClass: 'bg-[linear-gradient(135deg,#0b1b3a,#062a2a)]',
+		showDiagram: false,
+		title: 'MyCertifyHub · Exam Prep Platform',
+		period: '2026 · Side project',
+		tools: ['Next.js 15', 'TypeScript', 'Supabase', 'Tailwind CSS', 'PWA'],
+		repo: 'https://github.com/KodenOps/itil_test',
+		live: 'https://itil-v4.vercel.app',
+		focus: 'Exam practice platform with real exam conditions',
+		outcome: [
+			{ value: '5+', label: 'Exam tracks', note: 'ITIL, KCNA, AWS and more' },
+			{ value: '3', label: 'Roles', note: 'Learner, instructor, admin' },
+			{ value: '1', label: 'Admin studio', note: 'Courses, blog and banks' },
+		],
+		summary:
+			'MyCertifyHub is an exam practice platform. Each track gives a short recap, key videos and sample questions that run the same way as the real paper. It has learner, instructor and admin roles, plus an admin studio for courses, question banks and a blog.',
+		problem:
+			'People who study for certificates need more than notes. They need to practise under real exam conditions, see their score, and get help when a question looks wrong. The owner also needed a way to add courses without editing code.',
+		brainstorming:
+			'Make every track a short path: recap, videos, then a timed assessment. Put roles in the database so learners can join any course, while instructors and admins are added by invite. Build a studio so new courses, question banks and blog posts can be managed from the browser.',
+		decisions:
+			'Use Next.js 15 with the App Router, Supabase for auth, Postgres and storage, and Tailwind for the look. Enforce roles in the database with Row Level Security, again in server code and in middleware. Keep questions in Postgres and let admins edit or publish banks without a deploy.',
+		implementation: [
+			'Set up the Next.js app, Supabase schema, row level rules and the global client store for session, role and enrollments.',
+			'Build the course catalogue, enrollment flow and the section-by-section track pages with progress tracking.',
+			'Build the timed exam runner, scoring and the section plus assessment score split.',
+			'Add the admin dashboard: invites, course JSON import, question bank drafts, reports, alerts and a blog studio.',
+			'Add email and password auth with a six-digit reset code, a request-a-course form and installable app support.',
+		],
+		challenges: [
+			'Keeping role checks safe at three layers so a user can never reach admin pages or skip enrollment.',
+			'Letting admins change courses and question banks safely while learners keep using the live version.',
+		],
+		lesson:
+			'When the database holds the rules, the app becomes easier to trust. Clear roles and safe drafts let the owner run the platform without a developer.',
+		biggerProblem:
+			'Gives learners a fair way to practise for real certificates and gives the owner a platform that can grow with new tracks.',
+	},
+	{
+		id: 'queenfizzie',
+		code: 'S5',
+		status: 'SIDE GIG',
+		icon: FiShoppingBag,
+		artClass: 'bg-[linear-gradient(135deg,#3a1b2a,#2a1430)]',
+		showDiagram: false,
+		title: 'QueenFizzie · Beauty Storefront',
+		period: '2026 · Side client build',
+		tools: ['Next.js 13', 'React 18', 'Supabase', 'Redux Toolkit', 'Tailwind CSS', 'PWA'],
+		repo: 'https://github.com/KodenOps/ecommerce',
+		live: 'https://queens-plum.vercel.app',
+		focus: 'Full-stack online store for a Nigerian skincare brand',
+		outcome: [
+			{ value: '1', label: 'Storefront', note: 'Shop, cart, favourites, account' },
+			{ value: '7', label: 'Admin pages', note: 'Orders, stock, promos and more' },
+			{ value: '100%', label: 'Server rules', note: 'Prices and stock checked in SQL' },
+		],
+		summary:
+			'QueenFizzie is an online store for a Nigerian skincare brand in Lagos. It sells skincare, body routines, candles and gift sets. Shoppers can browse, save favourites and track orders, and the owner can run orders, stock and promos from an admin panel.',
+		problem:
+			'The brand needed one place to sell and to manage orders. Payments in the local market often arrive as transfer receipts, so checkout had to accept a receipt file and let an admin confirm it. Stock, prices and promo codes had to be checked on the server so a shopper could not change them.',
+		brainstorming:
+			'Use Supabase as the whole backend: auth, database, row level security and file storage. Keep business rules in SQL functions so orders, stock and promo checks run in one safe step. Let guests fill a bag, but ask them to sign in before they place an order. Give the owner a clear admin panel with orders, stock and a way to message customers.',
+		decisions:
+			'Use Next.js 13 with Tailwind and Redux Toolkit for cart and favourites. Store data in Supabase with row level rules on every table. Create orders only through a place_order function that checks stock and promos, and keep receipts in a private bucket. Add push notices so customers hear about order updates.',
+		implementation: [
+			'Write the Supabase schema, triggers, row level rules, storage buckets and the core order and promo functions.',
+			'Build the storefront: home, shop with filters and search, product pages, cart, favourites and promo codes.',
+			'Add accounts with phone at sign-up, an address book, avatar upload and a password change page.',
+			'Build checkout with receipt upload, order tracking and a notification bell, then add the admin panel.',
+			'Add installable app support, offline page and web push for customer notices.',
+		],
+		challenges: [
+			'Taking orders safely when payment is a receipt file that a person must confirm.',
+			'Keeping customer data private while admins need to see orders, receipts and contacts.',
+		],
+		lesson:
+			'A store must fit how people really pay. When checkout matches local habits and the server guards prices and stock, the owner can trust the shop.',
+		biggerProblem:
+			'Gives a small brand a proper online shop and a simple back office, so it can take orders across Nigeria without manual tracking.',
 	},
 ];
 
