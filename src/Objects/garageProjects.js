@@ -1,6 +1,7 @@
 import {
 	FiActivity,
 	FiAward,
+	FiBookOpen,
 	FiCode,
 	FiGitBranch,
 	FiLayers,
@@ -332,6 +333,48 @@ export const sideGigs = [
 			'A store must fit how people really pay. When checkout matches local habits and the server guards prices and stock, the owner can trust the shop.',
 		biggerProblem:
 			'Gives a small brand a proper online shop and a simple back office, so it can take orders across Nigeria without manual tracking.',
+	},
+	{
+		id: 'techwithlumi',
+		code: 'S6',
+		status: 'SIDE GIG',
+		icon: FiBookOpen,
+		artClass: 'bg-[linear-gradient(135deg,#1b1630,#0a2428)]',
+		showDiagram: false,
+		title: 'Tech With Lumi · Training & Books',
+		period: '2026 · Side project',
+		tools: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Nodemailer'],
+		repo: 'https://github.com/KodenOps/techwithlumii',
+		live: 'https://techwithlumi.vercel.app',
+		focus: 'Site for tech training, bootcamps, books and consulting',
+		outcome: [
+			{ value: '3', label: 'Bootcamp paths', note: 'Web, DevOps and data' },
+			{ value: '6', label: 'Services', note: 'From training to outsourcing' },
+			{ value: '2', label: 'Themes', note: 'Light and dark, saved' },
+		],
+		summary:
+			'A site for Tech With Lumi, a tech training and consulting brand. It shows courses and bootcamp paths, a book shop, services, testimonials and a contact form. People can sign up for a bootcamp and get a registration ticket by email.',
+		problem:
+			'The brand offers many things in one place: training, bootcamps, consulting, outsourcing and books. It needed a site that makes each offer clear and lets people sign up or send a request without back-and-forth messages.',
+		brainstorming:
+			'Use one home page to tell the full story: stats, services, course previews, testimonials and a contact form with a clear reason list. Give bootcamp paths and courses their own pages, put books on a separate page with a link to buy, and send all form details to the team by email.',
+		decisions:
+			'Use Next.js 14 with the App Router, TypeScript and Tailwind CSS. Self-host Archivo and IBM Plex Sans for a clean look. Use Framer Motion for small moves, a saved light and dark theme, and server routes with Nodemailer for contact and bootcamp sign-ups.',
+		implementation: [
+			'Set up the Next.js, TypeScript and Tailwind project with the local font files and shared layout parts.',
+			'Build the home page: count-up stats, services, course previews, testimonials and the contact form.',
+			'Add the bootcamp page with three paths, a sign-up form and a registration ticket step.',
+			'Add course detail pages, a books page with a pop-up detail view and buy links, and a light and dark theme switch.',
+			'Connect the contact and sign-up forms to server routes that send email through Nodemailer.',
+		],
+		challenges: [
+			'Showing many services and offers on one site without making it feel crowded.',
+			'Making sign-up forms simple to fill while still collecting all the details the team needs.',
+		],
+		lesson:
+			'A service brand needs a clear path for each offer. When the page, the form and the follow-up email agree, more visitors finish the step.',
+		biggerProblem:
+			'Gives a growing training brand one clear front door for learners, book buyers and business clients.',
 	},
 ];
 
