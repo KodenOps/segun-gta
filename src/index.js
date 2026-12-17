@@ -7,6 +7,7 @@ import {
 import './index.css';
 import App from './App';
 import NewDesignProject from './sections/NewDesignProject';
+import ProjectPage from './sections/ProjectPage';
 
 const router = createBrowserRouter([
   {
@@ -16,6 +17,10 @@ const router = createBrowserRouter([
   {
     path: "/designProject",
     element: <NewDesignProject/>,
+  },
+  {
+    path: "/projects/:projectId",
+    element: <ProjectPage/>,
   },
 ]);
 
@@ -27,4 +32,3 @@ root.render(
   
 
 );
-

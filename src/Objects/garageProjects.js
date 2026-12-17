@@ -12,6 +12,13 @@ export const garageProjects = [
 		icon: FiActivity,
 		tools: dynatraceProject.stack,
 		artClass: 'bg-[linear-gradient(135deg,#100322,#061728)]',
+		repo: 'https://github.com/KodenOps',
+		focus: 'Full-stack observability and problem-to-owner automation',
+		outcome: [
+			{ value: '1', label: 'ActiveGate', note: 'Secure SaaS link' },
+			{ value: '2', label: 'OpenShift sites', note: 'Production and DR' },
+			{ value: '3', label: 'Banking channels', note: 'With real user monitoring' },
+		],
 		summary:
 			'Unify application health and customer experience across production and DR OpenShift environments, then connect detected problems to an accountable support owner.',
 		problem:
@@ -38,6 +45,13 @@ export const garageProjects = [
 		icon: FiLayers,
 		tools: elasticProject.stack,
 		artClass: 'bg-[linear-gradient(135deg,#061728,#100322)]',
+		repo: 'https://github.com/KodenOps',
+		focus: 'Shared telemetry platform for 24/7 monitoring',
+		outcome: [
+			{ value: '3', label: 'Elastic nodes', note: 'Secured Docker cluster' },
+			{ value: '300+', label: 'Microservices', note: 'Onboarded with APM' },
+			{ value: '24/7', label: 'Coverage', note: 'Alerts and availability report' },
+		],
 		summary:
 			'Bring application, infrastructure and transaction telemetry into a secured Elastic observability platform for 24/7 monitoring and SLO-aware response.',
 		problem:
@@ -65,6 +79,13 @@ export const garageProjects = [
 		title: 'Production CI/CD Release Pipeline',
 		period: 'Portfolio concept',
 		tools: ['GitHub Actions', 'Git', 'Docker / OCI', 'OpenShift', 'Kubernetes', 'Helm', 'Ansible', 'Prometheus', 'Grafana'],
+		repo: 'https://github.com/KodenOps',
+		focus: 'Safe, repeatable and observable software releases',
+		outcome: [
+			{ value: '5', label: 'Release stages', note: 'From pull request to production' },
+			{ value: '1', label: 'Immutable artifact', note: 'Built once, promoted everywhere' },
+			{ value: 'Auto', label: 'Rollback', note: 'Triggered by health signals' },
+		],
 		summary:
 			'A production-safe delivery blueprint for shipping critical services through repeatable checks, controlled approvals and observable rollouts.',
 		problem:

@@ -18,7 +18,6 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const App = () => {
-	const [modalIsOn, setmodalIsOn] = useState(false);
 	const [booted, setBooted] = useState(false);
 
 	return (
@@ -30,12 +29,12 @@ const App = () => {
 			<MissionPassed />
 
 			<main className={booted ? '' : 'pointer-events-none'}>
-				<Hero modalIsOn={modalIsOn} setmodalIsOn={setmodalIsOn} />
+				<Hero />
 				<About />
 				<Metrics />
 				<Skills />
 				<Experience />
-				<Project modalIsOn={modalIsOn} setmodalIsOn={setmodalIsOn} />
+				<Project />
 				<Certifications />
 				<Contact />
 				<Footer />
