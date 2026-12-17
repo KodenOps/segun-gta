@@ -1,13 +1,13 @@
 // GTA-style framing for the CV facts. The facts stay in cvData.js.
 export const chapters = [
-	{ id: 'home', label: 'Intro', code: 'VC-01', mission: 'Welcome to Leonida' },
-	{ id: 'about', label: 'Character', code: 'VC-02', mission: 'Meet the operator' },
-	{ id: 'metrics', label: 'Stats', code: 'VC-03', mission: 'The scoreboard' },
-	{ id: 'skills', label: 'Loadout', code: 'VC-04', mission: 'Pick your weapon' },
-	{ id: 'experience', label: 'Missions', code: 'VC-05', mission: 'Job history' },
-	{ id: 'project', label: 'Garage', code: 'VC-06', mission: 'Project case files' },
-	{ id: 'cert', label: 'Trophies', code: 'VC-07', mission: 'Proof of work' },
-	{ id: 'contact', label: 'Payphone', code: 'VC-08', mission: 'Make the call' },
+	{ id: 'home', label: 'Home', code: 'VC-01', mission: 'Welcome to my site' },
+	{ id: 'about', label: 'About', code: 'VC-02', mission: 'Who I am' },
+	{ id: 'metrics', label: 'Numbers', code: 'VC-03', mission: 'Results at a glance' },
+	{ id: 'skills', label: 'Skills', code: 'VC-04', mission: 'What I work with' },
+	{ id: 'experience', label: 'Experience', code: 'VC-05', mission: 'Where I have worked' },
+	{ id: 'project', label: 'Projects', code: 'VC-06', mission: 'Project details' },
+	{ id: 'cert', label: 'Certificates', code: 'VC-07', mission: 'Proof of work' },
+	{ id: 'contact', label: 'Contact', code: 'VC-08', mission: 'Get in touch' },
 ];
 
 export const loadingTips = [

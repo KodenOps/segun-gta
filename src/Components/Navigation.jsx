@@ -40,12 +40,12 @@ const Navigation = ({ modalIsOn, setmodalIsOn }) => {
 					<span className='flex flex-col leading-none'>
 						<span className='font-logo text-xl italic text-[var(--sand)] md:text-2xl'>Segun</span>
 						<span className='font-mono text-[7px] uppercase tracking-[0.34em] text-[var(--water)]'>
-							Vice City
+							Portfolio
 						</span>
 					</span>
 				</a>
 
-				<ul className='hidden items-center gap-6 lg:flex'>
+				<ul className='hidden items-center gap-4 lg:flex xl:gap-6'>
 					{chapters.map((l) => (
 						<li key={l.id}>
 							<a
