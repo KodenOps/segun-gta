@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Image from '../assets/project-diagram.png';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
 	FiActivity,
@@ -185,6 +186,27 @@ const ProjectPreview = ({ project, onClose }) => {
 									</li>
 								))}
 							</ol>
+						</section>
+
+						<section className='mt-4 border border-[#f6ecff]/10 bg-[#09031a] p-5 sm:p-6'>
+							<div className='mb-5 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--water)]'>
+								<FiLayers size={14} />
+								Architecture / process flow
+							</div>
+							<div className='overflow-x-auto border border-[var(--water)]/15 bg-[#05010d] p-2'>
+								<img
+									src={Image}
+									alt='Architecture or process flow diagram for this project'
+									className='h-auto w-full'
+									width='1120'
+									height='605'
+									loading='lazy'
+									onContextMenu={(event) => event.preventDefault()}
+								/>
+							</div>
+							<p className='mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--sand-dark)]'>
+								High-level view of the system parts and how data moves between them.
+							</p>
 						</section>
 
 						<div className='mt-4 grid gap-4 md:grid-cols-2'>
