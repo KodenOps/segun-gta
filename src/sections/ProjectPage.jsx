@@ -25,7 +25,7 @@ import Particles from '../Components/Particles';
 import cv from '../assets/doc/Segun_Femi-Fadiya_SRE_support.pdf';
 import { projectDiagram } from '../Components/projectArt';
 import { ProjectArt } from './Project';
-import { garageProjects } from '../Objects/garageProjects';
+import { allProjects } from '../Objects/garageProjects';
 
 const BRIEFS = [
 	{ key: 'problem', label: 'The problem', icon: FiTarget, tone: 'gold' },
@@ -55,7 +55,7 @@ const SectionHead = ({ icon: Icon, label, title }) => (
 
 const ProjectPage = () => {
 	const { projectId } = useParams();
-	const project = garageProjects.find((item) => item.id === projectId);
+	const project = allProjects.find((item) => item.id === projectId);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -88,8 +88,9 @@ const ProjectPage = () => {
 	}
 
 	const ProjectIcon = project.icon;
-	const index = garageProjects.findIndex((item) => item.id === project.id);
-	const nextProject = garageProjects[(index + 1) % garageProjects.length];
+	const index = allProjects.findIndex((item) => item.id === project.id);
+	const nextProject = allProjects[(index + 1) % allProjects.length];
+	const isSideGig = project.status === 'SIDE GIG';
 
 	return (
 		<div className='vice-grain crt-lines relative min-h-screen w-full overflow-x-hidden bg-[var(--bg)]'>
@@ -107,7 +108,7 @@ const ProjectPage = () => {
 						<span className='flex flex-col leading-none'>
 							<span className='font-logo text-xl italic text-[var(--sand)]'>Segun</span>
 							<span className='font-mono text-[7px] uppercase tracking-[0.34em] text-[var(--water)]'>
-								Case file {project.code}
+								{isSideGig ? 'Side gig' : 'Case file'} {project.code}
 							</span>
 						</span>
 					</a>
@@ -144,16 +145,18 @@ const ProjectPage = () => {
 					transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
 					className='relative'>
 					<a
-						href='/#project'
+						href={isSideGig ? '/#side-gigs' : '/#project'}
 						className='inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--sand-dim)] transition-colors hover:text-[var(--spice)]'>
 						<FiArrowLeft size={13} />
-						All case files
+						{isSideGig ? 'Back to side gigs' : 'All case files'}
 					</a>
 
 					<div className='mt-6 grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-center'>
 						<div>
 							<div className='mb-4 flex flex-wrap items-center gap-2'>
-								<span className='sticker sticker-pink'>Case file {project.code}</span>
+								<span className='sticker sticker-pink'>
+									{isSideGig ? 'Side gig' : 'Case file'} {project.code}
+								</span>
 								<span className='tag'>{project.status}</span>
 								<span className='tag flex items-center gap-1.5'>
 									<FiClock size={11} />
@@ -167,20 +170,32 @@ const ProjectPage = () => {
 								{project.summary}
 							</p>
 							<div className='mt-6 flex flex-wrap items-center gap-3'>
+								{project.live && (
+									<a
+										href={project.live}
+										target='_blank'
+										rel='noreferrer'
+										className='btn-sietch'
+										data-cursor='LIVE'>
+										<FiArrowUpRight size={16} />
+										Visit live site
+									</a>
+								)}
 								<a
 									href={project.repo}
 									target='_blank'
 									rel='noreferrer'
-									className='btn-sietch'
+									className={project.live ? 'btn-ghost' : 'btn-sietch'}
 									data-cursor='REPO'>
 									<FiGithub size={16} />
 									View repo
-									<FiArrowUpRight size={15} />
 								</a>
-								<a href='#architecture' className='btn-ghost' data-cursor='FLOW'>
-									<FiGitBranch size={15} />
-									See the flow
-								</a>
+								{project.showDiagram !== false && (
+									<a href='#architecture' className='btn-ghost' data-cursor='FLOW'>
+										<FiGitBranch size={15} />
+										See the flow
+									</a>
+								)}
 							</div>
 						</div>
 
@@ -276,6 +291,7 @@ const ProjectPage = () => {
 				</section>
 
 				{/* Architecture / process flow */}
+				{project.showDiagram !== false && (
 				<section id='architecture' className='relative mt-12 scroll-mt-24'>
 					<SectionHead
 						icon={FiGitBranch}
@@ -298,6 +314,7 @@ const ProjectPage = () => {
 						</p>
 					</div>
 				</section>
+				)}
 
 				{/* Implementation route */}
 				<section className='relative mt-12'>
@@ -378,19 +395,29 @@ const ProjectPage = () => {
 				{/* CTA + next project */}
 				<div className='relative mt-14 flex flex-col gap-4 border-t border-[#f6ecff]/10 pt-8 sm:flex-row sm:items-center sm:justify-between'>
 					<div className='flex flex-wrap gap-3'>
+						{project.live && (
+							<a
+								href={project.live}
+								target='_blank'
+								rel='noreferrer'
+								className='btn-sietch'
+								data-cursor='LIVE'>
+								<FiArrowUpRight size={16} />
+								Visit live site
+							</a>
+						)}
 						<a
 							href={project.repo}
 							target='_blank'
 							rel='noreferrer'
-							className='btn-sietch'
+							className={project.live ? 'btn-ghost' : 'btn-sietch'}
 							data-cursor='REPO'>
 							<FiGithub size={16} />
 							View repo
-							<FiArrowUpRight size={15} />
 						</a>
 						<a href='/#project' className='btn-ghost' data-cursor='BACK'>
 							<FiArrowLeft size={15} />
-							Back to projects
+							{isSideGig ? 'Back to side gigs' : 'Back to projects'}
 						</a>
 					</div>
 					<Link

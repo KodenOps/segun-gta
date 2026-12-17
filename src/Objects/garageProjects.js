@@ -1,4 +1,4 @@
-import { FiActivity, FiGitBranch, FiLayers } from 'react-icons/fi';
+import { FiActivity, FiCode, FiGitBranch, FiLayers, FiLayout, FiPenTool } from 'react-icons/fi';
 import { selectedProjects } from './cvData';
 
 const [dynatraceProject, elasticProject] = selectedProjects;
@@ -111,3 +111,135 @@ export const garageProjects = [
 			'Reduces deployment risk and recovery time while helping teams ship changes predictably without sacrificing service availability.',
 	},
 ];
+
+// Side gigs: web development work made for fun and for other people.
+export const sideGigs = [
+	{
+		id: 'mary-boateng',
+		code: 'S1',
+		status: 'SIDE GIG',
+		icon: FiLayout,
+		artClass: 'bg-[linear-gradient(135deg,#2a0b1d,#1b0b27)]',
+		showDiagram: false,
+		title: 'Mary Boateng Portfolio',
+		period: '2026 · Personal client build',
+		tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Motion', 'Lenis'],
+		repo: 'https://github.com/KodenOps/boateng',
+		live: 'https://mary-boateng.vercel.app',
+		focus: 'Portfolio site for a social media creative and editor',
+		outcome: [
+			{ value: '3', label: 'Case studies', note: 'Told with real numbers' },
+			{ value: '1', label: 'Reel player', note: 'Full-screen scroll player' },
+			{ value: '2', label: 'Pages', note: 'Home and Reels' },
+		],
+		summary:
+			'A portfolio site for Mary Boateng, a social media creative and editor in West Africa. It shows the story behind her work, her services and a full-screen player for her video reels.',
+		problem:
+			'Her work lives in short videos and social posts, so a normal grid of images would not show it well. The site needed to feel like her content: bold, fast and easy to scroll.',
+		brainstorming:
+			'Build the site around her story. Use case studies with real results, show her content formats and services, and give the video samples a full-screen vertical player that works on a phone.',
+		decisions:
+			'Use Vite, React and TypeScript for a fast, typed build. Use Tailwind CSS v4 for the look, Motion for movement and Lenis for smooth scrolling. Keep the reel list in one data file so clips are easy to add or swap.',
+		implementation: [
+			'Set up the Vite, React and TypeScript project with Tailwind CSS v4 and shared font imports.',
+			'Build the home page: hero, about, case studies, craft, reels teaser, services, toolkit, reasons to hire her and contact.',
+			'Add a small route helper for / and /reels, with smooth scroll setup on page change.',
+			'Build the full-screen Reels page with swipe or scroll to move to the next clip.',
+			'Keep bio, case studies, services and contact text in one data file for easy edits.',
+		],
+		challenges: [
+			'Making a vertical video player that feels natural on both phone and desktop.',
+			'Keeping the page light while it holds large video and image files.',
+		],
+		lesson:
+			'When the content is video, the site should get out of the way. A simple player and fast pages help people watch more work.',
+		biggerProblem:
+			'Gives a creative a clear place to send clients, so her best work and her results are easy to find.',
+	},
+	{
+		id: 'john-okon',
+		code: 'S2',
+		status: 'SIDE GIG',
+		icon: FiPenTool,
+		artClass: 'bg-[linear-gradient(135deg,#062a2a,#0b1b2e)]',
+		showDiagram: false,
+		title: 'Okon John Portfolio',
+		period: '2026 · Personal client build',
+		tools: ['React', 'TypeScript', 'Vite', 'CSS', 'Motion'],
+		repo: 'https://github.com/KodenOps/okon-john',
+		live: 'https://okon-john.vercel.app',
+		focus: 'Single-page portfolio for a graphic designer and 3D artist',
+		outcome: [
+			{ value: '4', label: 'Case studies', note: 'Full story pages' },
+			{ value: '14', label: 'Archive pieces', note: 'With category filters' },
+			{ value: '1', label: 'Studio lamp', note: 'Logo, favicon and loader' },
+		],
+		summary:
+			'A portfolio for Okon John, a graphic designer and 3D artist in Lagos. It has a warm night studio look, four full case studies and a filterable archive of past work.',
+		problem:
+			'He needed one place that shows both finished client work and the range of his personal pieces, without losing the feel of a design studio.',
+		brainstorming:
+			'Make the brand part of the site. A small smiling studio lamp can act as the logo, the favicon and the loader. Each flagship piece gets its own case study page with the brief, goals, process and images.',
+		decisions:
+			'Use React 19, TypeScript and Vite with a small set of motion moments. Keep case studies behind hash links so each one can be shared. Add an archive with filters for 3D, brand, illustration and motion, plus a viewer with arrow keys and Esc.',
+		implementation: [
+			'Set up React, TypeScript and Vite with the chosen display and body fonts.',
+			'Draw the studio lamp and use it as the logo, favicon and page loader.',
+			'Build the hero with a portrait card that tilts and a spotlight that follows the pointer.',
+			'Write the four case studies with a brief, goals, a four-step approach and an image gallery.',
+			'Add the archive grid with category filters and a keyboard-friendly viewer.',
+		],
+		challenges: [
+			'Keeping many images fast to load without losing quality on large screens.',
+			'Making the case study pages shareable from a single-page site.',
+		],
+		lesson:
+			'A designer portfolio works best when the site itself shows the same care as the work inside it.',
+		biggerProblem:
+			'Lets a designer show depth: not just a gallery, but the thinking behind each piece.',
+	},
+	{
+		id: 'boateng-two',
+		code: 'S3',
+		status: 'SIDE GIG',
+		icon: FiCode,
+		artClass: 'bg-[linear-gradient(135deg,#3a1240,#4a1d2a)]',
+		showDiagram: false,
+		title: 'Boateng Two · Paper-Cut Portfolio',
+		period: '2026 · Personal client build',
+		tools: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Motion', 'Lenis'],
+		repo: 'https://github.com/KodenOps/boateng-two',
+		live: 'https://boateng-two.vercel.app',
+		focus: 'A second, paper-cut version of the Mary Boateng portfolio',
+		outcome: [
+			{ value: '7', label: 'Chapters', note: 'One story flow' },
+			{ value: '7', label: 'Paper tones', note: 'Cream, berry, plum and more' },
+			{ value: '1', label: 'Paper loader', note: 'Cut-paper loading state' },
+		],
+		summary:
+			'A paper-cut portfolio for Mary Boateng. It uses torn edges, hard shadows, cut-out letters and stickers to tell her story in seven chapters.',
+		problem:
+			'After the first site, we wanted a second look with a very different mood. It had to feel handmade and playful, but still be fast and easy to read.',
+		brainstorming:
+			'Treat the page like sheets of paper placed on top of each other. Each chapter is a sheet, torn paper dividers separate them, and small stickers add notes in a hand-written style.',
+		decisions:
+			'Keep this as a separate repo on purpose. Use the same Vite, React 19 and TypeScript stack, with Tailwind CSS v4 for the paper system: grain, torn edges and shadows. Use Fraunces, Inter and Caveat for the type.',
+		implementation: [
+			'Create the paper system in CSS: cream and blush sheets, torn edges, grain and hard shadows.',
+			'Build a paper-cut preloader and a simple navigation that fits the cut-paper look.',
+			'Lay out seven chapters with torn paper dividers between them.',
+			'Add Motion for small page moves and Lenis for smooth scrolling.',
+			'Check that the long illustrated page still reads well on a phone.',
+		],
+		challenges: [
+			'Making torn edges and shadows look real without slowing down the page.',
+			'Keeping text clear on top of textured paper backgrounds.',
+		],
+		lesson:
+			'A strong theme works when the details agree. When the loader, dividers and type all speak the same paper language, the site feels complete.',
+		biggerProblem:
+			'Shows that the same story can be told in two very different ways, so a client can pick the mood that fits the brand.',
+	},
+];
+
+export const allProjects = [...garageProjects, ...sideGigs];
